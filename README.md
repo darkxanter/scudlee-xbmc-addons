@@ -53,3 +53,5 @@ python3 scripts/update_anidb_titles.py --restore anidb-titles-YYYYMMDDTHHMMSSfff
 ```
 
 The helper skips conflicts if the current title, AniDB ID or source path no longer matches the saved plan. A later full metadata refresh may replace these names. Kodi internally processes show metadata when its update API is called, so test a single item before applying a bulk change.
+
+Version 1.0.1 prints elapsed time, progress for source listing, library reading, title-list download and every update/verification to stderr. Use `--rpc-timeout` or `--download-timeout` to adjust the corresponding network timeout in seconds. To avoid repeated title-list downloads between preview and apply, use the same local `--titles-file` for both runs.

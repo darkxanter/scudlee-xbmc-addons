@@ -99,9 +99,15 @@ class Integration(unittest.TestCase):
                     self.assertEqual(p.returncode, code, p.stdout + p.stderr)
                     return p
 
-                self.assertIn(NEW, run(plan).stdout)
+                preview = run(plan)
+                self.assertIn(NEW, preview.stdout)
+                self.assertIn("Files.GetDirectory", preview.stderr)
+                self.assertIn("VideoLibrary.GetTVShows", preview.stderr)
+                self.assertIn("Parsed 3 usable titles", preview.stderr)
                 self.assertEqual(calls, [])
-                run(plan + ["--apply", "--backup", str(backup)])
+                applied = run(plan + ["--apply", "--backup", str(backup)])
+                self.assertIn("1/1 AniDB 18071: writing title", applied.stderr)
+                self.assertIn("1/1 AniDB 18071: verifying title", applied.stderr)
                 self.assertEqual(calls, [{"tvshowid": 1, "title": NEW}])
                 self.assertEqual(json.loads(backup.read_text())["changes"][0]["old"], "Old")
                 run(["--restore", str(backup)])
