@@ -42,6 +42,15 @@ def title_pair(node, settings):
     return (translated or main, get(lang, ("official",))) if settings["OfficialName"] else (main, get("en", ("official",)))
 
 
+def supplemental_title(title, supplements):
+    """Apply the same title mapping for scraping and a title-only reset."""
+    for supp in supplements:
+        value = val(supp, "title")
+        if value and (supp.get("replace") in ("true", "yes") or not title):
+            title = value
+    return title
+
+
 def aid_from(value):
     value = str(value or "").strip()
     if re.fullmatch(r"\d{1,12}", value):

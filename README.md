@@ -66,6 +66,6 @@ The override remains stored by AniDB ID in the scraper profile (`special://profi
 
 The new implementation uses Kodi's existing Python scraper actions and retains the same add-on ID, existing source settings, AniDB unique IDs, episode guide and S/E numbering. The external legacy TVDB v2 endpoints may be unavailable; AniDB metadata remains usable. Local NFO metadata can bypass the scraper as before.
 
-The context menu action **Reset chosen AniDB title** removes the stored preference and requests a normal metadata refresh without refreshing episodes. Local NFO files are respected. The external bulk updater does not set persistent preferences; it can change a library title but the next successful scraper refresh applies the saved choice.
+Since 3.0.1, **Reset chosen AniDB title** resolves the automatic title by the existing AniDB ID using the add-on's global language/title and mapping settings, then updates only the library title and removes the saved preference after confirmation. It does not trigger a metadata refresh, search by name, or import NFO files. Per-source scraper settings are not exposed to this context action; a later full scrape may apply a different title when those settings or a full NFO differ. The external bulk updater does not set persistent preferences; it can change a library title but the next successful scraper refresh applies the saved choice.
 
 Kodi may use local full NFO metadata instead of invoking the scraper. Such a refresh does not execute the Python scraper. Back up your Kodi profile to preserve individual choices.

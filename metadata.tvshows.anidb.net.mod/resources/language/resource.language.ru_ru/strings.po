@@ -92,16 +92,16 @@ msgid "No saved title for this AniDB ID."
 msgstr "Для этого сериала нет сохранённого названия."
 
 msgctxt "#32022"
-msgid "Remove the saved title and refresh the show's metadata (not episodes)?"
-msgstr "Удалить сохранённое название и обновить метаданные сериала (без эпизодов)?"
+msgid "Restore the automatic title using the add-on settings and remove the saved preference? Other metadata will not be refreshed."
+msgstr "Восстановить автоматическое название по настройкам дополнения и удалить сохранённый выбор? Остальные метаданные не будут обновлены."
 
 msgctxt "#32023"
-msgid "Saved title removed. Metadata refresh requested."
-msgstr "Выбранное название сброшено. Запущено обновление метаданных."
+msgid "Saved title removed. Automatic title restored."
+msgstr "Выбранное название сброшено. Автоматическое название восстановлено."
 
 msgctxt "#32024"
-msgid "Saved title removed. Refresh the show manually to restore the automatic title."
-msgstr "Выбранное название сброшено. Обновите сведения о сериале для автоматического выбора названия."
+msgid "Could not complete title reset: {error}"
+msgstr "Не удалось завершить сброс названия: {error}"
 
 msgctxt "#32025"
 msgid "Title choice was saved, but Kodi could not update the current library entry: {error}"

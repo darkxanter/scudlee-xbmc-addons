@@ -13,7 +13,7 @@ import xbmcplugin
 import xbmcvfs
 
 from anidb_client import Client, API, IMAGE
-from anidb_model import (aid_from, title_pair, find_titles, ep_number, ep_title,
+from anidb_model import (aid_from, title_pair, supplemental_title, find_titles, ep_number, ep_title,
                         episode_guide, episode_ids, episode_url, mapped_numbers,
                         reverse_number, genres, tags, plot, creators, cast, val,
                         integer, unique, PIC)
@@ -134,7 +134,9 @@ class Scraper:
             self.show_art(meta,mapping)
         except (ValueError, TypeError, KeyError, AttributeError) as error:
             log("Optional artwork skipped: " + str(error))
-        self.supplement(meta, mapping.findall("supplemental-info"))
+        supplements = mapping.findall("supplemental-info")
+        meta["title"] = supplemental_title(meta["title"], supplements)
+        self.supplement(meta, supplements)
         # This always wins, including after supplemental mapping and refresh.
         meta["title"] = self.saved_title(aid, meta["title"])
         return meta
@@ -188,7 +190,7 @@ class Scraper:
 
     def supplement(self, meta, supplements):
         arrays = {"genre":"genres","tag":"tags","credits":"writers","director":"directors","studio":"studios"}
-        scalars = {"title":"title","originaltitle":"originaltitle","plot":"plot",
+        scalars = {"originaltitle":"originaltitle","plot":"plot",
                    "premiered":"premiered","aired":"aired","year":"year","runtime":"runtime"}
         for supp in supplements:
             replace = supp.get("replace") in ("true","yes")

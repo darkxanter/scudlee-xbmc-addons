@@ -14,6 +14,9 @@ import xbmcvfs
 from title_options import MAX_XML_BYTES, TITLES_URL, anidb_id, find_show, path_key, title_options
 
 from title_overrides import TitleOverrides
+from anidb_client import Client
+from anidb_model import title_pair, supplemental_title
+from scraper import read_settings, log
 
 ADDON = xbmcaddon.Addon("metadata.tvshows.anidb.net.mod")
 FIELDS = ["title", "file", "uniqueid"]
@@ -138,6 +141,54 @@ def pick_title(dialog, options, current):
     return options[selected][0] if 0 <= selected < len(options) else None
 
 
+def automatic_title(aid, profile):
+    # Context actions have no scraper invocation pathSettings; use the add-on
+    # settings. Resolve only this AniDB ID, never search by the current title.
+    settings = read_settings(ADDON, {})
+    legacy = xbmcvfs.translatePath("special://temp/scrapers/metadata.tvshows.anidb.net.mod/")
+    client = Client(profile, legacy, settings, log)
+    anime = client.anime(aid)
+    title = title_pair(anime.find("titles"), settings)[0]
+    title = supplemental_title(title, client.mapping(aid).findall("supplemental-info"))
+    if not title.strip():
+        raise ValueError("AniDB returned no automatic title")
+    return title
+
+
+def same_show(current, show, aid, title=None):
+    return (anidb_id(current) == aid
+            and path_key(current.get("file")) == path_key(show.get("file"))
+            and current["title"] == (show["title"] if title is None else title))
+
+
+def reset_title(dialog, show, aid, overrides, profile):
+    saved = overrides.get(aid)
+    if not saved:
+        dialog.notification(localize(32019), localize(32021))
+        return
+    if not dialog.yesno(localize(32019), localize(32022)):
+        return
+    try:
+        title = automatic_title(aid, profile)
+        current = show_details(show["tvshowid"])
+        if not same_show(current, show, aid) or overrides.get(aid) != saved:
+            dialog.ok(localize(32000), localize(32007))
+            return
+        if title != current["title"]:
+            result = rpc("VideoLibrary.SetTVShowDetails", tvshowid=show["tvshowid"], title=title)
+            if result != "OK" or not same_show(show_details(show["tvshowid"]), show, aid, title):
+                raise RuntimeError("Kodi did not confirm the automatic title")
+        # Only discard the preference after Kodi confirms the title update.
+        if overrides.get(aid) != saved:
+            raise RuntimeError("Saved title changed during reset")
+        overrides.clear(aid)
+    except Exception as error:
+        dialog.ok(localize(32019), localize(32024).format(error=error))
+        return
+    xbmc.executebuiltin("Container.Refresh")
+    dialog.notification(localize(32019), localize(32023))
+
+
 def run():
     dialog = xbmcgui.Dialog()
     if getattr(sys, "listitem", None) is not None:
@@ -157,24 +208,10 @@ def run():
     if not aid:
         dialog.ok(localize(32000), localize(32002))
         return
-    overrides = TitleOverrides(Path(xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))))
+    profile = Path(xbmcvfs.translatePath(ADDON.getAddonInfo("profile")))
+    overrides = TitleOverrides(profile)
     if "reset" in sys.argv[1:]:
-        if not overrides.get(aid):
-            dialog.notification(localize(32019), localize(32021))
-            return
-        if not dialog.yesno(localize(32019), localize(32022)):
-            return
-        current = show_details(show["tvshowid"])
-        if anidb_id(current) != aid or path_key(current.get("file")) != path_key(show.get("file")):
-            dialog.ok(localize(32000), localize(32007))
-            return
-        overrides.clear(aid)
-        try:
-            rpc("VideoLibrary.RefreshTVShow", tvshowid=show["tvshowid"],
-                ignorenfo=False, refreshepisodes=False)
-            dialog.notification(localize(32019), localize(32023))
-        except Exception:
-            dialog.ok(localize(32019), localize(32024))
+        reset_title(dialog, show, aid, overrides, profile)
         return
     options = load_options(aid, dialog)
     if options is None:

@@ -1,3 +1,7 @@
+3.0.1
+Fixed: Reset chosen title by AniDB ID without refreshing or re-identifying the show
+Fixed: Keep saved preference until Kodi confirms the automatic title
+
 3.0.0
 Changed: Native Python TV scraper; reads persistent title JSON directly
 Changed: Retain AniDB IDs, legacy episode guide URLs, source settings and numbering
