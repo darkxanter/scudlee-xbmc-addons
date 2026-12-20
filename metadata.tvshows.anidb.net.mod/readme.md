@@ -2,6 +2,8 @@ AniDB.net Scraper for TV Shows [Mod]
 ====================================
 This is a heavily modified version of the AniDB.net TV show scraper.
 
+Version 3.0.0 uses Kodi 21’s Python scraper interface. The built-in title picker stores per-AniDB-ID JSON overrides and the scraper reads them directly. No HTTP service is required.
+
 For support please use the [Kodi forum thread](https://forum.kodi.tv/showthread.php?tid=142835).
 
 (Extra) Special Episodes
@@ -35,15 +37,14 @@ Settings
 *   **Personal anime mapping URL** - Location of your personal mapping list.
     Must be a URL (with protocol).  Direct folder locations won't work.
 
-*   **Delay parameter** - Controls the amount of "busywork" the scraper performs when used.
-    Increase this if you find yourself getting banned a lot. (100+ at least).
+*   **Delay parameter** - Minimum delay (in seconds, at least two) between uncached AniDB HTTP API requests.
 
 ### AniDB 1 ###
 
 *   **Use official name instead of main name** - This determines the title displayed for the show.
 
 *   **Language** - Which language to use for the official name, and also episode titles and plots.
-    If official names are enabled, the scraper prefers an official title in the selected language, then a synonym in that language, and finally the main title. Existing personal mapping title overrides still take precedence.
+    If official names are enabled, the scraper prefers an official title in the selected language, then a synonym in that language, and finally the main title. Existing personal mapping title overrides take precedence, followed by a manually pinned title.
 	Episode details will fallback to English.
 
 *   **Enable prequel lookup** - Only used if the show is not in the mapping list.
@@ -74,7 +75,7 @@ Settings
 
 *   **Rating type** - Either Average or Weighted.  Weighted takes into account ballot-stuffing, so is preferred.
 
-*   **Pre-Krypton ratings** - Use the old rating format (for Gotham or older)
+*   **Pre-Krypton ratings** - Use the default rating source instead of the named AniDB source in modern Kodi.
 
 *   **Use tags** - Whether to allow the scraper to automatically add tags for your shows.
 

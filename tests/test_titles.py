@@ -72,10 +72,6 @@ class Release(unittest.TestCase):
             manifest = ET.parse(ROOT / name / "addon.xml").getroot()
             version = manifest.attrib["version"]
             self.assertEqual(index.find(f"addon[@id='{name}']").attrib["version"], version)
-            if name == TV:
-                required = manifest.find(f"requires/import[@addon='{COMMON}']").attrib["version"]
-                available = index.find(f"addon[@id='{COMMON}']").attrib["version"]
-                self.assertLessEqual(tuple(map(int, required.split("."))), tuple(map(int, available.split("."))))
             archive = ROOT / "repo" / name / f"{name}-{version}.zip"
             with zipfile.ZipFile(archive) as z:
                 self.assertIsNone(z.testzip())

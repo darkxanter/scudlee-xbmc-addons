@@ -1,73 +1,45 @@
-"""Integrated picker, local XML bridge and scraper chain regression tests."""
+"""Integrated picker, direct persistent overrides and scraper registration regression tests."""
 import importlib.util
 import json
 from pathlib import Path
 import re
 import sys
 import tempfile
-import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
-from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 TV = ROOT / "metadata.tvshows.anidb.net.mod"
 sys.path.insert(0, str(TV))
 from title_overrides import TitleOverrides
-from title_service import TitleServer
 import title_options
 sys.path.pop(0)
 
 
 class PersistentTitle(unittest.TestCase):
-    def test_local_bridge_survives_new_instance_and_reset(self):
+    def test_direct_json_survives_new_instance_and_reset(self):
         with tempfile.TemporaryDirectory() as tmp:
             overrides = TitleOverrides(tmp)
-            # Another instance can read the saved choice, including XML-sensitive characters.
             overrides.set("20098", "A & B <C> 日本語")
             self.assertEqual(TitleOverrides(tmp).get("20098"), "A & B <C> 日本語")
-            with TitleServer(TitleOverrides(tmp), port=0) as server:
-                thread = threading.Thread(target=server.serve_forever, daemon=True)
-                thread.start()
-                try:
-                    url = f"http://127.0.0.1:{server.server_port}/anidb-title/20098"
-                    with urlopen(url) as response:
-                        data = response.read().decode()
-                        self.assertEqual(response.headers["Cache-Control"], "no-store")
-                    # Exercise the exact XML-scraper extraction regex against the HTTP response.
-                    scraper = ET.parse(TV / "anidb.xml").getroot()
-                    parser = scraper.find("ParseSavedTitle/RegExp")
-                    expression = parser.find("expression").text
-                    result = re.search(expression, data).expand(parser.get("output"))
-                    self.assertEqual(ET.fromstring(result).findtext("title"), "A & B <C> 日本語")
-                    overrides.clear("20098")
-                    with urlopen(url) as response:
-                        data = response.read().decode()
-                    result = re.search(expression, data).expand(parser.get("output"))
-                    self.assertIsNone(ET.fromstring(result).find("title"))
-                    self.assertIsNone(TitleOverrides(tmp).get("20098"))
-                finally:
-                    server.shutdown()
-                    thread.join()
+            overrides.clear("20098")
+            self.assertIsNone(TitleOverrides(tmp).get("20098"))
             with self.assertRaises(ValueError):
                 overrides.set("../bad", "name")
 
-    def test_manifest_and_scraper_order(self):
+    def test_manifest_and_scraper_registration(self):
         manifest = ET.parse(TV / "addon.xml").getroot()
         extensions = manifest.findall("extension")
         self.assertEqual(extensions[0].get("point"), "xbmc.metadata.scraper.tvshows")
+        self.assertEqual(extensions[0].get("library"), "scraper.py")
         self.assertTrue(any(e.get("point") == "kodi.context.item" for e in extensions))
-        self.assertTrue(any(e.get("point") == "xbmc.service" for e in extensions))
-        self.assertGreaterEqual(tuple(map(int, manifest.get("version").split("."))), (2, 6, 0))
-        chain = ET.parse(TV / "anidb.xml").getroot().find("GetDetails/RegExp").findall("RegExp")
-        outputs = [e.get("output", "") for e in chain]
-        normal = next(i for i, out in enumerate(outputs) if "GetTitleByIDChain" in out)
-        override = next(i for i, out in enumerate(outputs) if "ParseSavedTitle" in out)
-        self.assertGreater(override, normal)
-        self.assertIn("http://127.0.0.1:18764/", outputs[override])
-        self.assertNotIn("cache=", outputs[override])
+        self.assertFalse(any(e.get("point") == "xbmc.service" for e in extensions))
+        self.assertFalse((TV / "title_service.py").exists())
+        self.assertEqual(manifest.get("version"), "3.0.0")
+        for node in manifest.findall(".//visible"):
+            self.assertNotIn("String.IsEmpty(ListItem.DBTYPE)", node.text)
         index = ET.parse(ROOT / "addons.xml").getroot()
         self.assertIsNone(index.find("addon[@id='context.anidb.titlepicker']"))
 
@@ -101,7 +73,7 @@ class PersistentTitle(unittest.TestCase):
             addon = SimpleNamespace(getLocalizedString=lambda id_: (
                 "{old} -> {new}" if id_ == 32005 else str(id_)), getAddonInfo=lambda _: tmp)
             modules = {"xbmc": SimpleNamespace(executeJSONRPC=execute, executebuiltin=lambda _: None),
-                       "xbmcaddon": SimpleNamespace(Addon=lambda: addon),
+                       "xbmcaddon": SimpleNamespace(Addon=lambda *args: addon),
                        "xbmcgui": SimpleNamespace(Dialog=lambda: dialog),
                        "xbmcvfs": SimpleNamespace(translatePath=lambda path: path),
                        "title_options": title_options, "title_overrides": sys.modules["title_overrides"]}

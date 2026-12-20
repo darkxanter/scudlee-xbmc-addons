@@ -1,3 +1,9 @@
+3.0.0
+Changed: Native Python TV scraper; reads persistent title JSON directly
+Changed: Retain AniDB IDs, legacy episode guide URLs, source settings and numbering
+Fixed: Title picker visibility in Files; fallback selector in add-on settings
+Removed: Local HTTP title service
+
 2.6.0
 Added: Integrated AniDB title selector and reset actions in the Kodi context menu
 Added: Persistent per-AniDB-ID title overrides applied after normal scraping

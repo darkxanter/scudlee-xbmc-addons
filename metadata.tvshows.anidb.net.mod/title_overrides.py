@@ -4,9 +4,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
-from xml.etree import ElementTree as ET
 
-PORT = 18764
 MAX_TITLE_LENGTH = 4096
 
 
@@ -61,10 +59,3 @@ class TitleOverrides:
             return True
         except FileNotFoundError:
             return False
-
-    def response(self, aid):
-        root = ET.Element("anidb-title-override")
-        title = self.get(aid)
-        if title:
-            ET.SubElement(root, "title").text = title
-        return ET.tostring(root, encoding="utf-8", short_empty_elements=False)

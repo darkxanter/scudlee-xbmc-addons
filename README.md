@@ -58,12 +58,14 @@ Version 1.0.1 prints elapsed time, progress for source listing, library reading,
 
 ## Choose an alternative title inside Kodi
 
-As of AniDB TV Shows Scraper 2.6.0 the title picker is built into the scraper itself. Update from Darkxanter AniDB Repository. If previously installed, disable or uninstall the old, separate **AniDB Title Picker** (`context.anidb.titlepicker`) to avoid duplicate menu items. Its historical ZIP is retained but no longer advertised.
+As of AniDB TV Shows Scraper 3.0.0 the scraper itself is native Python. The title picker is built in. If previously installed, disable the separate historical **AniDB Title Picker** (`context.anidb.titlepicker`) to avoid duplicate menu items.
 
-Open the context menu for a TV show and choose **Choose AniDB title**. The add-on also exposes the action for video folders without a DB type; it resolves a unique matching show by path. Select English or all languages, then an official, synonym, main or short title and confirm. Selecting the current title also pins it.
+Open Videos → Files → your anime folder → context menu → **Choose AniDB title** / **Reset chosen AniDB title**. In TV shows view these items appear on TV show entries. If the skin hides add-on context items, use the identical actions in the scraper's General settings; they show a list of AniDB TV shows from the library. Restart Kodi after installation if items have not been registered.
 
-The override is stored by AniDB ID in the scraper add-on profile (`special://profile/addon_data/metadata.tvshows.anidb.net.mod/title-overrides/<aid>.json`). The XML scraper reads the override after its ordinary detail chains via an integrated read-only, loopback-only Python service on port 18764. No external HTTP server, authentication, manual mapping or changes to the media directories are needed. If the local service is unavailable, ordinary scraping still works; restart Kodi and check its log if an override is not applied. The server does not expose any API on LAN interfaces.
+The override remains stored by AniDB ID in the scraper profile (`special://profile/addon_data/metadata.tvshows.anidb.net.mod/title-overrides/<aid>.json`). The Python scraper reads it directly on every show detail fetch. No background service, local HTTP port, authentication, changes to media directories or direct database writes are required.
+
+The new implementation uses Kodi's existing Python scraper actions and retains the same add-on ID, existing source settings, AniDB unique IDs, episode guide and S/E numbering. The external legacy TVDB v2 endpoints may be unavailable; AniDB metadata remains usable. Local NFO metadata can bypass the scraper as before.
 
 The context menu action **Reset chosen AniDB title** removes the stored preference and requests a normal metadata refresh without refreshing episodes. Local NFO files are respected. The external bulk updater does not set persistent preferences; it can change a library title but the next successful scraper refresh applies the saved choice.
 
-Kodi may use local full NFO metadata instead of invoking the scraper. Such a refresh does not execute the XML override chain. Back up your Kodi profile to preserve individual choices.
+Kodi may use local full NFO metadata instead of invoking the scraper. Such a refresh does not execute the Python scraper. Back up your Kodi profile to preserve individual choices.

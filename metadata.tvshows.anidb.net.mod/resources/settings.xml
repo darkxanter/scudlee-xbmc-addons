@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <settings>
   <category label="General">
+    <setting label="32000" type="action" action="RunScript(special://home/addons/metadata.tvshows.anidb.net.mod/title_context.py)"/>
+    <setting label="32019" type="action" action="RunScript(special://home/addons/metadata.tvshows.anidb.net.mod/title_context.py,reset)"/>
+    <setting type="sep"/>
     <setting label="30000" type="bool" id="Google" default="false"/>
     <setting type="sep"/>
     <setting label="30001" type="text" id="AnimeTitlesUrl" default="https://raw.github.com/ScudLee/anime-lists/master/animetitles.xml"/>

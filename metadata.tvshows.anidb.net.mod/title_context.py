@@ -15,7 +15,7 @@ from title_options import MAX_XML_BYTES, TITLES_URL, anidb_id, find_show, path_k
 
 from title_overrides import TitleOverrides
 
-ADDON = xbmcaddon.Addon()
+ADDON = xbmcaddon.Addon("metadata.tvshows.anidb.net.mod")
 FIELDS = ["title", "file", "uniqueid"]
 CACHE_AGE = 24 * 60 * 60
 
@@ -61,12 +61,13 @@ def cached_options(path, aid):
 def load_options(aid, dialog):
     scraper = Path(xbmcvfs.translatePath("special://temp/scrapers/metadata.tvshows.anidb.net.mod/"))
     # The per-show API cache may contain variants absent from the title dump.
-    options = cached_options(scraper / (aid + ".xml"), aid)
-    if options:
-        return options
     profile = Path(xbmcvfs.translatePath(ADDON.getAddonInfo("profile")))
+    for candidate in (profile / "cache" / (aid + ".xml"), scraper / (aid + ".xml")):
+        options = cached_options(candidate, aid)
+        if options:
+            return options
     cache = profile / "animetitles.xml"
-    candidates = (cache, scraper / "animetitles.xml")
+    candidates = (cache, *sorted((profile / "cache").glob("*-animetitles.xml")), scraper / "animetitles.xml")
     stale = []
     for candidate in candidates:
         options = cached_options(candidate, aid)
@@ -83,7 +84,7 @@ def load_options(aid, dialog):
     tmp = None
     closed = False
     try:
-        with urlopen(TITLES_URL, timeout=30) as stream:
+        with urlopen(ADDON.getSetting("AnimeTitlesUrl") or TITLES_URL, timeout=30) as stream:
             chunks = []
             size = 0
             while size <= MAX_XML_BYTES:
@@ -139,7 +140,16 @@ def pick_title(dialog, options, current):
 
 def run():
     dialog = xbmcgui.Dialog()
-    show = selected_show(sys.listitem)
+    if getattr(sys, "listitem", None) is not None:
+        show = selected_show(sys.listitem)
+    else:
+        # Settings action fallback when a skin does not show add-on context items.
+        shows = rpc("VideoLibrary.GetTVShows", properties=FIELDS).get("tvshows", [])
+        shows = sorted((s for s in shows if anidb_id(s)), key=lambda s: s["title"].casefold())
+        index = dialog.select(localize(32000), [s["title"] for s in shows])
+        if index < 0:
+            return
+        show = shows[index]
     if not show:
         dialog.ok(localize(32000), localize(32001))
         return
