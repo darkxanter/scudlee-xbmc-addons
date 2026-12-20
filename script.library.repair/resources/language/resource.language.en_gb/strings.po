@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#32000"
+msgid "Library Repair"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Scan entire TV library"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Select a TV show or episode already in the library."
+msgstr ""
+
+msgctxt "#32003"
+msgid "Looking for duplicate episodes and checking files…"
+msgstr ""
+
+msgctxt "#32004"
+msgid "No unambiguous missing-file duplicates found. Ensure the new folder is scanned and the old source is accessible."
+msgstr ""
+
+msgctxt "#32005"
+msgid "Old episodes: {count}; destinations: {targets}; complete old shows to remove: {shows}."
+msgstr ""
+
+msgctxt "#32006"
+msgid "Review: + current file, - stale library entry. Only these records will be processed."
+msgstr ""
+
+msgctxt "#32007"
+msgid "Play count: {before} → {after}; last played: {date}; resume: {resume} s"
+msgstr ""
+
+msgctxt "#32008"
+msgid "Complete obsolete TV show records proposed for removal:"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Transfer the viewing history shown in the preview? Nothing will be removed at this step."
+msgstr ""
+
+msgctxt "#32010"
+msgid "Transferring and verifying viewing history…"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Transfer interrupted. Some history may already be copied. No old records were removed; you can run repair again."
+msgstr ""
+
+msgctxt "#32012"
+msgid "History verified. Remove {count} obsolete episode records (including {shows} entire old TV show records) from the library? No video files will be deleted."
+msgstr ""
+
+msgctxt "#32013"
+msgid "History transferred. Old entries retained."
+msgstr ""
+
+msgctxt "#32014"
+msgid "History transferred and stale library entries removed."
+msgstr ""
+
+msgctxt "#32015"
+msgid "Repair stopped: {error}. Check the library and run repair again if necessary."
+msgstr ""

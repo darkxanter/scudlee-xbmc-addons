@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#32000"
+msgid "Library Repair"
+msgstr "Исправление медиатеки"
+
+msgctxt "#32001"
+msgid "Scan entire TV library"
+msgstr "Проверить всю медиатеку сериалов"
+
+msgctxt "#32002"
+msgid "Select a TV show or episode already in the library."
+msgstr "Выберите сериал или эпизод, уже добавленный в медиатеку."
+
+msgctxt "#32003"
+msgid "Looking for duplicate episodes and checking files…"
+msgstr "Поиск дубликатов эпизодов и проверка файлов…"
+
+msgctxt "#32004"
+msgid "No unambiguous missing-file duplicates found. Ensure the new folder is scanned and the old source is accessible."
+msgstr "Не найдено однозначных дубликатов с отсутствующими файлами. Убедитесь, что новая папка просканирована, а старый источник доступен."
+
+msgctxt "#32005"
+msgid "Old episodes: {count}; destinations: {targets}; complete old shows to remove: {shows}."
+msgstr "Старых эпизодов: {count}; актуальных: {targets}; старых сериалов для полного удаления: {shows}."
+
+msgctxt "#32006"
+msgid "Review: + current file, - stale library entry. Only these records will be processed."
+msgstr "Проверка: + актуальный файл, - устаревшая запись. Будут обработаны только эти записи."
+
+msgctxt "#32007"
+msgid "Play count: {before} → {after}; last played: {date}; resume: {resume} s"
+msgstr "Просмотры: {before} → {after}; последний просмотр: {date}; позиция: {resume} с"
+
+msgctxt "#32008"
+msgid "Complete obsolete TV show records proposed for removal:"
+msgstr "Устаревшие записи сериалов, предлагаемые для полного удаления:"
+
+msgctxt "#32009"
+msgid "Transfer the viewing history shown in the preview? Nothing will be removed at this step."
+msgstr "Перенести историю просмотров по показанному списку? На этом этапе ничего не удаляется."
+
+msgctxt "#32010"
+msgid "Transferring and verifying viewing history…"
+msgstr "Перенос и проверка истории просмотров…"
+
+msgctxt "#32011"
+msgid "Transfer interrupted. Some history may already be copied. No old records were removed; you can run repair again."
+msgstr "Перенос прерван. Часть истории могла быть скопирована. Старые записи не удалены; можно повторить исправление."
+
+msgctxt "#32012"
+msgid "History verified. Remove {count} obsolete episode records (including {shows} entire old TV show records) from the library? No video files will be deleted."
+msgstr "История просмотров проверена. Удалить из медиатеки {count} старых записей эпизодов (включая {shows} устаревших записей сериалов целиком)? Видеофайлы удаляться не будут."
+
+msgctxt "#32013"
+msgid "History transferred. Old entries retained."
+msgstr "История перенесена. Старые записи сохранены."
+
+msgctxt "#32014"
+msgid "History transferred and stale library entries removed."
+msgstr "История перенесена, устаревшие записи удалены из медиатеки."
+
+msgctxt "#32015"
+msgid "Repair stopped: {error}. Check the library and run repair again if necessary."
+msgstr "Исправление остановлено: {error}. Проверьте медиатеку и при необходимости повторите исправление."

@@ -1,6 +1,6 @@
 # Darkxanter AniDB Repository
 
-This fork of [ScudLee's Kodi addons](https://github.com/ScudLee/scudlee-xbmc-addons) publishes the maintained AniDB TV show scraper, its common library (including the integrated title picker in the TV scraper), and the Kodi repository itself. Older movie scraper packages and the original ScudLee repository remain in the source tree for reference; they are not advertised by this repository.
+This fork of [ScudLee's Kodi addons](https://github.com/ScudLee/scudlee-xbmc-addons) publishes the maintained AniDB TV show scraper, its common library (including the integrated title picker in the TV scraper), the standalone Library Repair utility, and the Kodi repository itself. Older movie scraper packages and the original ScudLee repository remain in the source tree for reference; they are not advertised by this repository.
 
 ## Install once in Kodi (21 Omega / LibreELEC 12)
 
@@ -69,3 +69,14 @@ The new implementation uses Kodi's existing Python scraper actions and retains t
 Since 3.0.1, **Reset chosen AniDB title** resolves the automatic title by the existing AniDB ID using the add-on's global language/title and mapping settings, then updates only the library title and removes the saved preference after confirmation. It does not trigger a metadata refresh, search by name, or import NFO files. Per-source scraper settings are not exposed to this context action; a later full scrape may apply a different title when those settings or a full NFO differ. The external bulk updater does not set persistent preferences; it can change a library title but the next successful scraper refresh applies the saved choice.
 
 Kodi may use local full NFO metadata instead of invoking the scraper. Such a refresh does not execute the Python scraper. Back up your Kodi profile to preserve individual choices.
+
+
+## Repair TV show viewing history after folder renames
+
+Install **Library Repair** (`script.library.repair`) from Darkxanter AniDB Repository → Program add-ons. This independent Kodi utility works with any TV scraper. After moving or renaming a folder, scan the new location first. **Do not clean the library before repairing it**, since the old records contain the viewing history.
+
+Run Library Repair from Program add-ons (all TV shows or a single show), or use the **Library Repair** context action on a TV show or episode. Review the proposed old and current file pairs, then confirm the history transfer. Only after Kodi confirms every transfer will the utility ask separately whether to remove the old entries. Decline removal to retain them. No media files are deleted, no direct database writes or external web services are used.
+
+Matching requires the same Kodi TV show or a shared non-conflicting AniDB/TMDB/TVDB/IMDb show ID. Episodes match by a shared non-conflicting provider episode ID, or season/episode numbers when IDs do not conflict. The utility requires exactly one available counterpart and positive evidence that the old file is missing (a readable, nonempty parent/ancestor listing). It skips ambiguous matches, multi-episode/shared file paths, unsupported virtual paths and unreachable sources. It handles duplicated episodes inside one TV show as well as separate obsolete shows; a whole show is removed only when every old episode has a counterpart in one other show and the old directory is confirmed missing.
+
+Viewing counts use the maximum, not the sum, to avoid double-counting on repeat runs. Last-played dates use the latest; resume is taken from the latest activity (a more recent completed viewing does not resurrect an older bookmark; a positive bookmark wins equal dates, with the destination preferred if both have one). Kodi may generate a last-played timestamp if a watched episode has no stored date. Only these playback fields are merged; other metadata is not migrated. Any unconfirmed transfer or changed identity/path/history prevents removal. A cancelled or partially failed transfer can be retried without increasing counts. Keep a Kodi backup before deleting old library entries, and avoid playback or scanning during the operation; Kodi JSON-RPC does not expose a transactional compare-and-swap operation.

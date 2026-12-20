@@ -1,0 +1,4 @@
+1.0.0
+Added: Manual TV show and episode duplicate repair after media folder renames
+Added: Verified playback counts, last played dates and resume point transfer
+Added: Separate confirmation before removing stale library entries

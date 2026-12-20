@@ -15,6 +15,7 @@ ADDONS = (
     "metadata.common.anidb.net",
     "metadata.tvshows.anidb.net.mod",
     "repository.darkxanter.anidb",
+    "script.library.repair",
 )
 
 
