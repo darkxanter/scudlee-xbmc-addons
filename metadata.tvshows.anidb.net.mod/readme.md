@@ -43,7 +43,7 @@ Settings
 *   **Use official name instead of main name** - This determines the title displayed for the show.
 
 *   **Language** - Which language to use for the official name, and also episode titles and plots.
-    The main title will be used if no official title exists in the language chosen.
+    If official names are enabled, the scraper prefers an official title in the selected language, then a synonym in that language, and finally the main title. Existing personal mapping title overrides still take precedence.
 	Episode details will fallback to English.
 
 *   **Enable prequel lookup** - Only used if the show is not in the mapping list.
