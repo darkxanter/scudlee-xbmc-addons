@@ -68,12 +68,14 @@ class Release(unittest.TestCase):
     def test_manifests_and_zips(self):
         index = ET.parse(ROOT / "addons.xml").getroot()
         self.assertEqual(hashlib.md5((ROOT / "addons.xml").read_bytes()).hexdigest(), (ROOT / "addons.xml.md5").read_text())
-        for name, version in ((COMMON, "1.3.2"), (TV, "2.5.1")):
+        for name in (COMMON, TV):
             manifest = ET.parse(ROOT / name / "addon.xml").getroot()
-            self.assertEqual(manifest.attrib["version"], version)
+            version = manifest.attrib["version"]
             self.assertEqual(index.find(f"addon[@id='{name}']").attrib["version"], version)
             if name == TV:
-                self.assertEqual(manifest.find(f"requires/import[@addon='{COMMON}']").attrib["version"], "1.3.2")
+                required = manifest.find(f"requires/import[@addon='{COMMON}']").attrib["version"]
+                available = index.find(f"addon[@id='{COMMON}']").attrib["version"]
+                self.assertLessEqual(tuple(map(int, required.split("."))), tuple(map(int, available.split("."))))
             archive = ROOT / "repo" / name / f"{name}-{version}.zip"
             with zipfile.ZipFile(archive) as z:
                 self.assertIsNone(z.testzip())

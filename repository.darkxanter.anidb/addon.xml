@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.darkxanter.anidb"
+       name="Darkxanter AniDB Repository"
+       version="1.0.0"
+       provider-name="darkxanter">
+  <requires>
+    <import addon="xbmc.addon" version="12.0.0"/>
+  </requires>
+  <extension point="xbmc.addon.repository">
+    <dir>
+      <info>https://raw.githubusercontent.com/darkxanter/scudlee-xbmc-addons/master/addons.xml</info>
+      <checksum verify="sha256">https://raw.githubusercontent.com/darkxanter/scudlee-xbmc-addons/master/addons.xml.sha256</checksum>
+      <datadir>https://raw.githubusercontent.com/darkxanter/scudlee-xbmc-addons/master/repo</datadir>
+      <artdir>https://raw.githubusercontent.com/darkxanter/scudlee-xbmc-addons/master/repo</artdir>
+      <hashes>sha256</hashes>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Darkxanter AniDB scraper updates</summary>
+    <description lang="en_GB">Updates for the AniDB TV show scraper and its shared library.</description>
+    <summary lang="ru_RU">Обновления скрапера AniDB</summary>
+    <description lang="ru_RU">Обновления скрапера сериалов AniDB и его общей библиотеки.</description>
+    <platform>all</platform>
+    <source>https://github.com/darkxanter/scudlee-xbmc-addons</source>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>

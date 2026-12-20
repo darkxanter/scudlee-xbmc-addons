@@ -1,0 +1,2 @@
+1.0.0
+Initial Kodi repository for the maintained AniDB TV scraper and common library.
