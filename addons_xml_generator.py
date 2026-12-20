@@ -15,7 +15,6 @@ ADDONS = (
     "metadata.common.anidb.net",
     "metadata.tvshows.anidb.net.mod",
     "repository.darkxanter.anidb",
-    "context.anidb.titlepicker",
 )
 
 

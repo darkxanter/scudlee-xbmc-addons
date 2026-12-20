@@ -79,7 +79,9 @@ class Release(unittest.TestCase):
             archive = ROOT / "repo" / name / f"{name}-{version}.zip"
             with zipfile.ZipFile(archive) as z:
                 self.assertIsNone(z.testzip())
-                files = [p for p in (ROOT / name).rglob("*") if p.is_file()]
+                files = [p for p in (ROOT / name).rglob("*") if p.is_file()
+                         and "__pycache__" not in p.parts and p.suffix not in (".pyc", ".pyo")
+                         and not any(part.startswith(".") for part in p.relative_to(ROOT / name).parts)]
                 self.assertEqual(set(z.namelist()), {p.relative_to(ROOT).as_posix() for p in files})
                 for p in files:
                     self.assertEqual(z.read(p.relative_to(ROOT).as_posix()), p.read_bytes())

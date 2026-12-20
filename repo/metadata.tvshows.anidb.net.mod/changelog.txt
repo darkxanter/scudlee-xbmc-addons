@@ -1,3 +1,8 @@
+2.6.0
+Added: Integrated AniDB title selector and reset actions in the Kodi context menu
+Added: Persistent per-AniDB-ID title overrides applied after normal scraping
+Added: Local-only title lookup service, with normal scraping fallback
+
 2.5.1
 Fixed: Language strings in modern Kodi versions (English PO catalog)
 Fixed: Title XML attribute order and localized title selection

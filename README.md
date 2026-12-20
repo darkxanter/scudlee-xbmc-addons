@@ -1,6 +1,6 @@
 # Darkxanter AniDB Repository
 
-This fork of [ScudLee's Kodi addons](https://github.com/ScudLee/scudlee-xbmc-addons) publishes the maintained AniDB TV show scraper, its common library, the interactive title picker, and the Kodi repository itself. Older movie scraper packages and the original ScudLee repository remain in the source tree for reference; they are not advertised by this repository.
+This fork of [ScudLee's Kodi addons](https://github.com/ScudLee/scudlee-xbmc-addons) publishes the maintained AniDB TV show scraper, its common library (including the integrated title picker in the TV scraper), and the Kodi repository itself. Older movie scraper packages and the original ScudLee repository remain in the source tree for reference; they are not advertised by this repository.
 
 ## Install once in Kodi (21 Omega / LibreELEC 12)
 
@@ -58,6 +58,12 @@ Version 1.0.1 prints elapsed time, progress for source listing, library reading,
 
 ## Choose an alternative title inside Kodi
 
-Install **AniDB Title Picker** (context.anidb.titlepicker) from Darkxanter AniDB Repository. Open the context menu for a TV show and choose **Choose AniDB title**. The add-on also exposes the action for video folders without a DB type; it resolves a unique matching show by path in that case. Select English or all languages, then an official, synonym, main or short title and confirm.
+As of AniDB TV Shows Scraper 2.6.0 the title picker is built into the scraper itself. Update from Darkxanter AniDB Repository. If previously installed, disable or uninstall the old, separate **AniDB Title Picker** (`context.anidb.titlepicker`) to avoid duplicate menu items. Its historical ZIP is retained but no longer advertised.
 
-No HTTP server, credentials or rescanning are required. The picker uses Kodi's internal JSON-RPC and the AniDB XML already cached by the scraper, or downloads/caches the title list from GitHub. This is a manual change to the library title, not a persistent scraper override: a later full metadata refresh or bulk title updater may replace it again.
+Open the context menu for a TV show and choose **Choose AniDB title**. The add-on also exposes the action for video folders without a DB type; it resolves a unique matching show by path. Select English or all languages, then an official, synonym, main or short title and confirm. Selecting the current title also pins it.
+
+The override is stored by AniDB ID in the scraper add-on profile (`special://profile/addon_data/metadata.tvshows.anidb.net.mod/title-overrides/<aid>.json`). The XML scraper reads the override after its ordinary detail chains via an integrated read-only, loopback-only Python service on port 18764. No external HTTP server, authentication, manual mapping or changes to the media directories are needed. If the local service is unavailable, ordinary scraping still works; restart Kodi and check its log if an override is not applied. The server does not expose any API on LAN interfaces.
+
+The context menu action **Reset chosen AniDB title** removes the stored preference and requests a normal metadata refresh without refreshing episodes. Local NFO files are respected. The external bulk updater does not set persistent preferences; it can change a library title but the next successful scraper refresh applies the saved choice.
+
+Kodi may use local full NFO metadata instead of invoking the scraper. Such a refresh does not execute the XML override chain. Back up your Kodi profile to preserve individual choices.
