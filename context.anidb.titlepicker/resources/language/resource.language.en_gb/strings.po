@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#32000"
+msgid "Choose AniDB title"
+msgstr ""
+
+msgctxt "#32001"
+msgid "This folder is not linked to a unique TV show in the Kodi library."
+msgstr ""
+
+msgctxt "#32002"
+msgid "The selected TV show has no AniDB ID."
+msgstr ""
+
+msgctxt "#32003"
+msgid "No titles found for this AniDB ID."
+msgstr ""
+
+msgctxt "#32004"
+msgid "Loading AniDB titles…"
+msgstr ""
+
+msgctxt "#32005"
+msgid "Change the title?\n{old}\n→ {new}"
+msgstr ""
+
+msgctxt "#32006"
+msgid "Title updated"
+msgstr ""
+
+msgctxt "#32007"
+msgid "The TV show changed while the dialog was open. Try again."
+msgstr ""
+
+msgctxt "#32008"
+msgid "Official"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Synonym"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Main"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Short"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Other"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Current"
+msgstr ""
+
+msgctxt "#32014"
+msgid "Show all languages"
+msgstr ""
+
+msgctxt "#32015"
+msgid "English titles"
+msgstr ""
+
+msgctxt "#32016"
+msgid "Choose a language"
+msgstr ""
+
+msgctxt "#32017"
+msgid "Use existing title cache"
+msgstr ""
+
+msgctxt "#32018"
+msgid "Could not update title: {error}"
+msgstr ""
+

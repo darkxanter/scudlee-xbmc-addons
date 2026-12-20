@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru_RU\n"
+
+msgctxt "#32000"
+msgid "Choose AniDB title"
+msgstr "Выбрать название AniDB"
+
+msgctxt "#32001"
+msgid "This folder is not linked to a unique TV show in the Kodi library."
+msgstr "Эта папка не связана с единственным сериалом в медиатеке Kodi."
+
+msgctxt "#32002"
+msgid "The selected TV show has no AniDB ID."
+msgstr "У выбранного сериала нет идентификатора AniDB."
+
+msgctxt "#32003"
+msgid "No titles found for this AniDB ID."
+msgstr "Для этого идентификатора AniDB названия не найдены."
+
+msgctxt "#32004"
+msgid "Loading AniDB titles…"
+msgstr "Загрузка названий AniDB…"
+
+msgctxt "#32005"
+msgid "Change the title?\n{old}\n→ {new}"
+msgstr "Изменить название?\n{old}\n→ {new}"
+
+msgctxt "#32006"
+msgid "Title updated"
+msgstr "Название обновлено"
+
+msgctxt "#32007"
+msgid "The TV show changed while the dialog was open. Try again."
+msgstr "Сериал изменился, пока диалог был открыт. Попробуйте снова."
+
+msgctxt "#32008"
+msgid "Official"
+msgstr "Официальное"
+
+msgctxt "#32009"
+msgid "Synonym"
+msgstr "Синоним"
+
+msgctxt "#32010"
+msgid "Main"
+msgstr "Основное"
+
+msgctxt "#32011"
+msgid "Short"
+msgstr "Краткое"
+
+msgctxt "#32012"
+msgid "Other"
+msgstr "Другое"
+
+msgctxt "#32013"
+msgid "Current"
+msgstr "Текущее"
+
+msgctxt "#32014"
+msgid "Show all languages"
+msgstr "Показать все языки"
+
+msgctxt "#32015"
+msgid "English titles"
+msgstr "Английские названия"
+
+msgctxt "#32016"
+msgid "Choose a language"
+msgstr "Выберите язык"
+
+msgctxt "#32017"
+msgid "Use existing title cache"
+msgstr "Использовать кеш названий"
+
+msgctxt "#32018"
+msgid "Could not update title: {error}"
+msgstr "Не удалось изменить название: {error}"
+

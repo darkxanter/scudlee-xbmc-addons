@@ -1,6 +1,6 @@
 # Darkxanter AniDB Repository
 
-This fork of [ScudLee's Kodi addons](https://github.com/ScudLee/scudlee-xbmc-addons) publishes the maintained AniDB TV show scraper and its common library, plus the Kodi repository itself. Older movie scraper packages and the original ScudLee repository remain in the source tree for reference; they are not advertised by this repository.
+This fork of [ScudLee's Kodi addons](https://github.com/ScudLee/scudlee-xbmc-addons) publishes the maintained AniDB TV show scraper, its common library, the interactive title picker, and the Kodi repository itself. Older movie scraper packages and the original ScudLee repository remain in the source tree for reference; they are not advertised by this repository.
 
 ## Install once in Kodi (21 Omega / LibreELEC 12)
 
@@ -55,3 +55,9 @@ python3 scripts/update_anidb_titles.py --restore anidb-titles-YYYYMMDDTHHMMSSfff
 The helper skips conflicts if the current title, AniDB ID or source path no longer matches the saved plan. A later full metadata refresh may replace these names. Kodi internally processes show metadata when its update API is called, so test a single item before applying a bulk change.
 
 Version 1.0.1 prints elapsed time, progress for source listing, library reading, title-list download and every update/verification to stderr. Use `--rpc-timeout` or `--download-timeout` to adjust the corresponding network timeout in seconds. To avoid repeated title-list downloads between preview and apply, use the same local `--titles-file` for both runs.
+
+## Choose an alternative title inside Kodi
+
+Install **AniDB Title Picker** (context.anidb.titlepicker) from Darkxanter AniDB Repository. Open the context menu for a TV show and choose **Choose AniDB title**. The add-on also exposes the action for video folders without a DB type; it resolves a unique matching show by path in that case. Select English or all languages, then an official, synonym, main or short title and confirm.
+
+No HTTP server, credentials or rescanning are required. The picker uses Kodi's internal JSON-RPC and the AniDB XML already cached by the scraper, or downloads/caches the title list from GitHub. This is a manual change to the library title, not a persistent scraper override: a later full metadata refresh or bulk title updater may replace it again.

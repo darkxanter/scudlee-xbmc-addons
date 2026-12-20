@@ -1,0 +1,2 @@
+1.0.0
+Added Kodi context menu for selecting official titles, synonyms and other AniDB titles.

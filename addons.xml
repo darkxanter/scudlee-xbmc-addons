@@ -64,4 +64,30 @@
     </assets>
   </extension>
 </addon>
+
+<addon id="context.anidb.titlepicker"
+       name="AniDB Title Picker"
+       version="1.0.0"
+       provider-name="darkxanter">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="kodi.context.item">
+    <menu id="kodi.core.main">
+      <item library="context.py">
+        <label>32000</label>
+        <visible>String.IsEqual(ListItem.DBTYPE,tvshow) | [Window.IsActive(videos) + ListItem.IsFolder + String.IsEmpty(ListItem.DBTYPE)]</visible>
+      </item>
+    </menu>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Choose an alternative AniDB TV show title</summary>
+    <summary lang="ru_RU">Выбор альтернативного названия сериала AniDB</summary>
+    <description lang="en_GB">Select an official, alternate or original AniDB title from the Kodi context menu. Only the selected library show's title is requested to change.</description>
+    <description lang="ru_RU">Выбирайте официальное название, синоним или оригинальное название AniDB прямо из контекстного меню Kodi.</description>
+    <platform>all</platform>
+    <source>https://github.com/darkxanter/scudlee-xbmc-addons</source>
+    <assets><icon>icon.png</icon></assets>
+  </extension>
+</addon>
 </addons>
