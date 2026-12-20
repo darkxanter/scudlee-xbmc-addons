@@ -29,3 +29,27 @@ Requires Python 3 only, no GitHub Actions or external packages.
 The generator retains old ZIPs and refuses to overwrite a versioned package if its source differs: bump the add-on version first. It generates SHA-256 checksums for the index and packages, and retains the old index MD5 for compatibility. To verify the checked-out repository without writing anything, use `--check`.
 
 GitHub raw URLs and the `master` branch are defined in `repository.darkxanter.anidb/addon.xml`. If the URLs change, increase the repository add-on version.
+
+## Bulk update TV show titles (without re-scraping)
+
+The standalone helper `scripts/update_anidb_titles.py` uses Kodi JSON-RPC and a single AniDB title-list download. It only sends the TV show ID and new title to `VideoLibrary.SetTVShowDetails`; it does not scan, delete or rename files or episodes.
+
+Enable Kodi's **Settings → Services → Control → Allow remote control via HTTP**. The default helper endpoint is `http://127.0.0.1:8080/jsonrpc`. For different settings use `--url`. Use `--user kodi` (or your configured username) to prompt for the HTTP password; alternatively set `KODI_USER` and `KODI_PASSWORD` in the environment.
+
+Run on LibreELEC (Python 3, no external packages), first for one AniDB ID:
+
+```sh
+python3 scripts/update_anidb_titles.py --source 'smb://server/share/Anime/' --aid 18071 --dry-run
+python3 scripts/update_anidb_titles.py --source 'smb://server/share/Anime/' --aid 18071 --apply
+```
+
+Replace the source with your exact Kodi media source. Omit `--aid` for all matching shows. The script checks that the folder exists in the immediate directory listing from Kodi, and skips shows without an AniDB ID. It does not recurse into nested sources. English is the default; change it with `--language`. It prefers official titles, then synonyms, then a main title in the requested language; if none exists, it skips the title unless `--fallback-main` is given. With `--titles-file` it can use an existing XML/gzip cache instead of downloading the list.
+
+The default mode is read-only. `--apply` writes a timestamped rollback JSON (or the new file specified by `--backup`) before making any Kodi changes. Keep a normal Kodi backup as well. Preview/execute rollback:
+
+```sh
+python3 scripts/update_anidb_titles.py --restore anidb-titles-YYYYMMDDTHHMMSSffffffZ.json
+python3 scripts/update_anidb_titles.py --restore anidb-titles-YYYYMMDDTHHMMSSffffffZ.json --apply
+```
+
+The helper skips conflicts if the current title, AniDB ID or source path no longer matches the saved plan. A later full metadata refresh may replace these names. Kodi internally processes show metadata when its update API is called, so test a single item before applying a bulk change.
