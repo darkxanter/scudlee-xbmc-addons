@@ -1,3 +1,6 @@
+1.0.1
+Fixed: Never clear or overwrite an existing resume point on the current episode during history transfer
+
 1.0.0
 Added: Manual TV show and episode duplicate repair after media folder renames
 Added: Verified playback counts, last played dates and resume point transfer

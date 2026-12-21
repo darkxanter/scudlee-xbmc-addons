@@ -77,7 +77,7 @@
   </extension>
 </addon>
 
-<addon id="script.library.repair" name="Library Repair" version="1.0.0" provider-name="darkxanter">
+<addon id="script.library.repair" name="Library Repair" version="1.0.1" provider-name="darkxanter">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>

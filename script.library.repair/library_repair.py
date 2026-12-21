@@ -131,13 +131,16 @@ def history(ep):
 def merge_history(target, sources):
     states = [history(e) for e in [target, *sources]]
     # Counts can represent the same historical viewings: never sum them.
-    # Never revive an obsolete bookmark after a later completed viewing.
     latest = max(s["lastplayed"] for s in states)
-    recent = [s for s in states if s["lastplayed"] == latest]
-    # A positive bookmark wins an equal/unknown date; among positive
-    # bookmarks the destination wins ties.
-    resume = next((s["resume"] for s in recent if s["resume"]["position"] > 0),
-                  recent[0]["resume"])
+    # The current file's bookmark is authoritative. A last-played date is
+    # not evidence that a missing bookmark on an obsolete file clears it.
+    resume = states[0]["resume"]
+    if resume["position"] <= 0:
+        # Restore a missing bookmark only from the latest activity, not
+        # an older bookmark superseded by a later completed viewing.
+        recent = [s for s in states if s["lastplayed"] == latest]
+        resume = next((s["resume"] for s in recent if s["resume"]["position"] > 0),
+                      resume)
     return {"playcount": max(s["playcount"] for s in states),
             "lastplayed": latest, "resume": resume}
 
@@ -292,6 +295,9 @@ def transfer(plan, snapshot, rpc, probe, progress=lambda *_: None):
         progress(i, len(plan.operations))
         before = history(op.target)
         changes = {k: v for k, v in op.expected.items() if before[k] != v}
+        if "resume" in changes and (before["resume"]["position"] > 0
+                                    or changes["resume"]["position"] <= 0):
+            raise RepairError("Refusing to clear or overwrite an existing resume point")
         if changes:
             # Kodi fills an unspecified lastplayed timestamp for a watched file.
             if changes.get("lastplayed") == "":

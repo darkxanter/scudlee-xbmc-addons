@@ -127,12 +127,31 @@ class RepairTests(unittest.TestCase):
         self.episodes.append(ep(21, 2, self.new["file"], 2, "102"))
         self.assertFalse(self.plan().operations)
 
-    def test_merge_never_sums_counts_and_prefers_newer_resume(self):
+    def test_merge_never_sums_counts_and_preserves_destination_resume(self):
         self.new.update(playcount=3, lastplayed="2026-02-01 10:00:00",
                         resume={"position": 30, "total": 1200})
         merged = merge_history(self.new, [self.old])
         self.assertEqual(merged, {"playcount": 3, "lastplayed": self.new["lastplayed"],
                                   "resume": self.new["resume"]})
+
+    def test_newer_stale_completed_viewing_preserves_destination_resume(self):
+        self.old["resume"] = {"position": 0, "total": 0}
+        self.new.update(lastplayed="2025-12-01 10:00:00",
+                        resume={"position": 300, "total": 1200})
+        plan = self.plan()
+        lib = FakeLibrary(self.shows, self.episodes)
+        transfer(plan, lib.snapshot, lib.rpc, self.probe)
+        self.assertEqual(lib.episodes[20]["resume"], self.new["resume"])
+        self.assertEqual(lib.episodes[20]["lastplayed"], self.old["lastplayed"])
+        self.assertEqual(lib.episodes[20]["playcount"], 2)
+        self.assertNotIn("resume", lib.calls[0][1])
+        remove_old(plan, lib.snapshot, lib.rpc, self.probe)
+        self.assertEqual(lib.episodes[20]["resume"], self.new["resume"])
+
+    def test_conflicting_bookmarks_preserve_destination_resume(self):
+        self.new.update(lastplayed="2025-12-01 10:00:00",
+                        resume={"position": 300, "total": 1200})
+        self.assertEqual(merge_history(self.new, [self.old])["resume"], self.new["resume"])
 
     def test_newer_completed_viewing_does_not_restore_obsolete_resume(self):
         self.new.update(playcount=3, lastplayed="2026-02-01 10:00:00")
@@ -267,6 +286,16 @@ class DialogTests(unittest.TestCase):
         self.assertIn(10, lib.episodes)
         self.assertEqual(lib.episodes[20]["playcount"], 2)
         self.assertEqual([count for _, count in prompts], [0, 2])
+
+    def test_decline_removal_does_not_lose_destination_bookmark(self):
+        self.old["resume"] = {"position": 0, "total": 0}
+        self.new.update(lastplayed="2025-12-01 10:00:00",
+                        resume={"position": 300, "total": 1200})
+        lib, prompts = self.run_ui(iter([True, False]))
+        self.assertEqual(len(prompts), 2)
+        self.assertIn(10, lib.episodes)
+        self.assertEqual(lib.episodes[20]["resume"], self.new["resume"])
+        self.assertNotIn("resume", lib.calls[0][1])
 
     def test_confirm_removal_after_verified_history(self):
         lib, prompts = self.run_ui(iter([True, True]), context=True)
